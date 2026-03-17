@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자격증 플래너</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>자격증 플래너</h1>
+      <p class="subtitle">자격증 이름을 입력하면 공부 계획을 자동으로 제안해줍니다.</p>
+    </header>
+
+    <main class="main">
+      <section class="search-card">
+        <label for="cert-input" class="label">자격증 이름</label>
+        <div class="search-row">
+          <input
+            id="cert-input"
+            type="text"
+            placeholder="예: 정보처리기사, 토익, 운전면허"
+          />
+          <button id="search-btn">플랜 생성</button>
+        </div>
+        <div id="score-target-row" class="score-target-row hidden">
+          <label for="score-input" class="score-label">목표 점수 (점수형 시험만 선택)</label>
+          <select id="score-input">
+            <option value="">기본 플랜</option>
+            <option value="600">600점대 목표</option>
+            <option value="700">700점대 목표</option>
+            <option value="800">800점대 목표</option>
+            <option value="900">900점 이상</option>
+          </select>
+        </div>
+        <p class="hint">
+          정확한 이름이 아니어도 괜찮아요. 비슷한 키워드를 보고 추천해 드립니다.
+        </p>
+      </section>
+
+      <section id="result-section" class="result-section hidden">
+        <div class="result-header">
+          <div class="title-block">
+            <h2 id="cert-title"></h2>
+            <div id="period-badges" class="period-badges"></div>
+          </div>
+          <div class="badge-row">
+            <span id="score-badge" class="badge score-badge hidden"></span>
+            <span id="duration-badge" class="badge"></span>
+          </div>
+        </div>
+        <p id="summary" class="summary"></p>
+
+        <section id="pass-info" class="pass-info hidden">
+          <h3>난이도 · 합격 정보</h3>
+          <p id="difficulty-text" class="pass-line"></p>
+          <p id="passrate-text" class="pass-line"></p>
+          <p id="attempts-text" class="pass-line"></p>
+        </section>
+
+        <div id="plan-container" class="plan-container"></div>
+
+        <section class="tips-section">
+          <h3>추가 팁</h3>
+          <ul id="tips-list" class="tips-list"></ul>
+        </section>
+      </section>
+
+      <section id="no-result-section" class="no-result-section hidden">
+        <h2>아직 등록되지 않은 자격증이에요</h2>
+        <p>
+          아래 예시 플랜을 참고해서 직접 일정을 조정해 보세요.
+        </p>
+        <div id="generic-plan" class="plan-container"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>자격증 종류를 늘리고 싶으면 `script.js`의 데이터만 수정하면 됩니다.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
